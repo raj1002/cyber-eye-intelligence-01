@@ -189,3 +189,12 @@ export const RETAINER = {
   ],
   note: 'Unused hours can go toward readiness work or Cyber Eye Academy training. Extra hours are billed at the agreed hourly rate.',
 };
+
+// P2.4 emergency strip, shown above the header on every page.
+// With the strip live, the phone CTA appears only here and on the DF-09 page.
+export const EMERGENCY_STRIP = {
+  lead: 'Under attack right now?',
+  body: 'An examiner is on the line 24/7.',
+  linkLabel: 'Open an incident →',
+  href: '/contact?type=incident',
+} as const;

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import EmergencyStrip from "@/components/EmergencyStrip";
 import { getCourses } from "@/lib/sanity";
 import "./globals.css";
 
@@ -65,11 +66,12 @@ export default async function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('ce-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('ce-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');if(localStorage.getItem('ce-strip')==='dismissed')document.documentElement.setAttribute('data-strip','off');}catch(e){}})();`,
           }}
         />
       </head>
       <body className="bg-ink text-white">
+        <EmergencyStrip />
         <Header courseCount={courseCount} />
         <main>{children}</main>
         <Footer />
