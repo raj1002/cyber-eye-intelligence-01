@@ -16,14 +16,14 @@ export default function EmergencyStrip() {
 
   return (
     <div className="emergency-strip" role="region" aria-label="24/7 incident line">
-      <div className="max-w-page mx-auto px-6 lg:px-10 py-2 flex items-center gap-3">
-        <span className="strip-dot shrink-0" aria-hidden="true" />
+      <div className="max-w-page mx-auto px-6 lg:px-10 py-2 flex items-center gap-2 sm:gap-3">
+        <span className="strip-dot shrink-0 hidden sm:block" aria-hidden="true" />
         <div className="min-w-0 flex-1 flex flex-wrap items-center gap-x-4 gap-y-1">
           <p className="min-w-0">
             <strong className="font-semibold">{EMERGENCY_STRIP.lead}</strong>{' '}
             <span className="hidden sm:inline">{EMERGENCY_STRIP.body}</span>
           </p>
-          <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1">
             <Link href={EMERGENCY_STRIP.href} className="strip-link">{EMERGENCY_STRIP.linkLabel}</Link>
             <a href={`tel:${PHONE_TEL}`} className="strip-link num">{PHONE_DISPLAY}</a>
           </span>
