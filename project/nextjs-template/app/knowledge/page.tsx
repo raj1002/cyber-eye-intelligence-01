@@ -1,4 +1,5 @@
 import { getCaseFiles, getArticles, getWhitepapers, getBlogs } from '@/lib/sanity';
+import { COMING_SOON_WHITEPAPERS } from '@/lib/whitepapers';
 import KnowledgeContent, {
   type KnowledgeCaseFile,
   type KnowledgeArticle,
@@ -88,6 +89,10 @@ export default async function KnowledgePage() {
         pdfUrl: w.pdfUrl,
       }))
     : FALLBACK_WHITEPAPERS;
+  // P2.3: announced papers, until Sanity has a paper with the same code.
+  const comingSoon: KnowledgeWhitepaper[] = COMING_SOON_WHITEPAPERS
+    .filter((c) => !whitepapers.some((w) => w.code === c.code))
+    .map((c) => ({ code: c.code, title: c.title, sub: c.sub, year: c.year, comingSoon: true, related: c.related }));
 
   const sanityBlogsWithSlugs = sanityBlogs.filter((b) => b.slug?.current);
   const blogs: KnowledgeBlog[] = sanityBlogsWithSlugs.length > 0
@@ -103,7 +108,7 @@ export default async function KnowledgePage() {
     <KnowledgeContent
       caseFiles={caseFiles}
       articles={articles}
-      whitepapers={whitepapers}
+      whitepapers={[...comingSoon, ...whitepapers]}
       blogs={blogs}
     />
   );
