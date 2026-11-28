@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { orgLd, websiteLd } from "@/lib/jsonld";
 import EmergencyStrip from "@/components/EmergencyStrip";
 import { getCourses } from "@/lib/sanity";
 import { courseCountFrom } from "@/lib/courses";
@@ -72,6 +74,8 @@ export default async function RootLayout({
         />
       </head>
       <body className="bg-ink text-white">
+        {/* Site-wide Organization and WebSite structured data (P2.5). */}
+        <JsonLd data={[orgLd(), websiteLd()]} />
         <EmergencyStrip />
         <Header courseCount={courseCount} />
         <main>{children}</main>

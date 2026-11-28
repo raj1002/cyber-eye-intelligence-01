@@ -13,6 +13,32 @@ export const FIRM_DESCRIPTION =
 
 export const OFFICES = ['Mumbai', 'Bengaluru', 'Delhi', 'Noida'] as const;
 
+// Office details for structured data (P2.5), as shown on /contact and in the footer map.
+// Only Mumbai has a published street address; the satellite labs are listed by city.
+export interface OfficeLocation {
+  city: (typeof OFFICES)[number];
+  region: string;
+  hq?: boolean;
+  streetAddress?: string;
+  postalCode?: string;
+  geo?: [number, number];
+}
+
+export const OFFICE_LOCATIONS: OfficeLocation[] = [
+  {
+    city: 'Mumbai',
+    region: 'Maharashtra',
+    hq: true,
+    streetAddress: '6th Floor, Light Bridge, H.B.P, Saki Vihar Road, Powai',
+    postalCode: '400072',
+    // From the footer's Google Maps embed (WeWork Lightbridge, Powai).
+    geo: [19.11618, 72.88669],
+  },
+  { city: 'Bengaluru', region: 'Karnataka' },
+  { city: 'Delhi', region: 'Delhi' },
+  { city: 'Noida', region: 'Uttar Pradesh' },
+];
+
 export const HOME_SEO = {
   title: 'Digital Forensics & Incident Response for the AI Era | Cyber Eye Intelligence',
   description:

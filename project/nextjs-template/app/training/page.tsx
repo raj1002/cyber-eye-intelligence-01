@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getCourses } from "@/lib/sanity";
 import { fromSanity, withAddedCourses, type Course } from "@/lib/courses";
+import JsonLd from "@/components/JsonLd";
+import { courseLd } from "@/lib/jsonld";
 
 const FALLBACK: Course[] = [
   { code: "CE-101", audience: "police", title: "Mobile Device Forensics for Investigators", sub: "Extraction, parsing and evidence handling from iOS and Android in a live lab environment.", duration: "3 days", format: "In-person", price: "₹18,000" },
@@ -36,6 +38,7 @@ export default async function TrainingPage() {
 
   return (
     <>
+      <JsonLd data={courses.map(courseLd)} />
       {/* Hero */}
       <section className="py-20 border-b border-line">
         <div className="max-w-page mx-auto px-6 lg:px-10">

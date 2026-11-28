@@ -9,8 +9,6 @@ import FadeIn from "@/components/FadeIn";
 import CountUp from "@/components/CountUp";
 import { courseCountFrom } from "@/lib/courses";
 import { getServiceFamilies, getSectors, getTestimonials, getArticles, getSiteSettings, getCourses } from "@/lib/sanity";
-import JsonLd from "@/components/JsonLd";
-import { orgLd, websiteLd } from "@/lib/jsonld";
 import { orderBySector, sectorCode } from "@/lib/sectors";
 import { HERO, HOME_SEO, FIRM_DESCRIPTION, HOW_WE_USE_AI, AI_THREATS, AI_BAND_STRIP, DF09 } from "@/lib/ai-positioning";
 
@@ -96,7 +94,6 @@ export default async function Home() {
 
   return (
     <>
-      <JsonLd data={[orgLd(), websiteLd()]} />
       {/* HERO */}
       <section id="hero-parallax" className="relative overflow-hidden min-h-[calc(100svh-4rem)] flex flex-col justify-center">
         <UnicornAura projectId="bKN5upvoulAmWvInmHza" />
