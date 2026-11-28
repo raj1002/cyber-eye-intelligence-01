@@ -37,7 +37,8 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
   const family = sanity
     ? {
         slug: sanity.slug.current,
-        num: "??",
+        // Family number follows the order on /services (01 Digital Forensics … 05 Data Recovery).
+        num: FALLBACK.find((f) => f.slug === sanity.slug.current)?.num ?? "",
         title: sanity.title,
         sub: sanity.description ?? sanity.tagline ?? "",
         tags: [] as string[],
