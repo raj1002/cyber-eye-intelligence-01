@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { getSectors, getSectorBySlug } from "@/lib/sanity";
 import { img, sectorImageBySlug } from "@/lib/image-manifest";
+import { sectorCode } from "@/lib/sectors";
 
 const FALLBACK = [
   { slug: "law-enforcement", num: "S/01", title: "Law Enforcement & Police", sub: "Cyber cells, anti-fraud units, SIT support. Backlog clearance, mobile triage, specialist training for investigators." },
@@ -36,7 +37,7 @@ export default async function SectorDetailPage({ params }: { params: { slug: str
   const sector = sanity
     ? {
         slug: sanity.slug.current,
-        num: "S/??",
+        num: sectorCode(sanity.slug.current) ?? "",
         title: sanity.title,
         sub: sanity.description ?? sanity.tagline ?? "",
       }
