@@ -3,6 +3,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getArticleBySlug, getArticles } from "@/lib/sanity";
 import { img, articleImageBySlug } from "@/lib/image-manifest";
+import JsonLd from "@/components/JsonLd";
+import { articleLd, isoDate } from "@/lib/jsonld";
 
 export const revalidate = 60;
 
@@ -54,9 +56,18 @@ export default async function ArticlePage({ params }: { params: { slug: string }
     articleImageBySlug[params.slug] ??
     "insight-featured-hero";
   const heroImg = img(imageSlot);
+  const published = isoDate(sanityArticle?.publishedAt) ?? isoDate(date);
+  const jsonLd = articleLd({
+    headline: title,
+    path: `/insights/${params.slug}`,
+    datePublished: published,
+    dateModified: isoDate(sanityArticle?._updatedAt) ?? published,
+    image: heroImg.src,
+  });
 
   return (
     <>
+      <JsonLd data={jsonLd} />
       <section className="py-20 border-b border-line">
         <div className="max-w-page mx-auto px-6 lg:px-10">
           <div className="label mb-6">
