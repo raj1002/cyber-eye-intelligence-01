@@ -99,15 +99,16 @@ export default async function TrainingPage() {
                       {c.duration && <span className="pill">{c.duration}</span>}
                       {c.format && <span className="pill">{c.format}</span>}
                     </div>
+                    {c.related && (
+                      <Link href={c.related.href} className="mono text-xs text-accent uppercase tracking-wider inline-flex mb-6">
+                        {c.related.label}
+                      </Link>
+                    )}
                     <div className="flex items-center justify-between pt-6 border-t border-line">
                       <div className="display text-xl num">{c.price}</div>
                       <Link href="/contact" className="mono text-xs text-accent uppercase tracking-wider">Enquire →</Link>
                     </div>
-                    {c.related && (
-                      <Link href={c.related.href} className="mono text-xs text-mute hover:text-accent uppercase tracking-wider mt-4 inline-flex">
-                        {c.related.label}
-                      </Link>
-                    )}
+
                   </div>
                 ))}
               </div>
