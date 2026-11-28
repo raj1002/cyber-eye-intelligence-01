@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Placeholder } from "@/components/Primitives";
 import { getServiceFamilies, getServiceBySlug } from "@/lib/sanity";
+import JsonLd from "@/components/JsonLd";
+import { serviceLd, breadcrumbLd } from "@/lib/jsonld";
 
 const FALLBACK = [
   { slug: "digital-forensics", num: "01", title: "Digital Forensics", sub: "Evidence collection, incident response, data recovery, malware analysis, mobile & network forensics — with court-grade chain of custody.", tags: ["Evidence", "IR", "Mobile", "Network"] },
@@ -35,7 +37,8 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
   const family = sanity
     ? {
         slug: sanity.slug.current,
-        num: "??",
+        // Family number follows the order on /services (01 Digital Forensics … 05 Data Recovery).
+        num: FALLBACK.find((f) => f.slug === sanity.slug.current)?.num ?? "",
         title: sanity.title,
         sub: sanity.description ?? sanity.tagline ?? "",
         tags: [] as string[],
@@ -44,8 +47,19 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
 
   if (!family) notFound();
 
+  const path = `/services/${family.slug}`;
+  const jsonLd = [
+    serviceLd({ name: family.title, description: family.sub, path, serviceType: family.title }),
+    breadcrumbLd([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+      { name: family.title, path },
+    ]),
+  ];
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <section className="py-20 border-b border-line">
         <div className="max-w-page mx-auto px-6 lg:px-10">
           <div className="label mb-6">

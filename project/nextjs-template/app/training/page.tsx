@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { getCourses } from "@/lib/sanity";
+import { fromSanity, withAddedCourses, type Course } from "@/lib/courses";
+import JsonLd from "@/components/JsonLd";
+import { courseLd } from "@/lib/jsonld";
 
-const FALLBACK = [
+const FALLBACK: Course[] = [
   { code: "CE-101", audience: "police", title: "Mobile Device Forensics for Investigators", sub: "Extraction, parsing and evidence handling from iOS and Android in a live lab environment.", duration: "3 days", format: "In-person", price: "₹18,000" },
   { code: "CE-102", audience: "police", title: "Digital Evidence Handling & BSA s.63 Compliance", sub: "Correct acquisition, labelling and certification so evidence holds under cross-examination.", duration: "2 days", format: "In-person", price: "₹12,000" },
   { code: "CE-103", audience: "police", title: "Network Forensics & Log Analysis", sub: "PCAP analysis, log correlation and ISP coordination for cyber-crime investigations.", duration: "4 days", format: "In-person", price: "₹22,000" },
@@ -31,20 +34,11 @@ export const metadata = {
 
 export default async function TrainingPage() {
   const sanity = await getCourses();
-  const courses = sanity.length > 0
-    ? sanity.map((c) => ({
-        code: c.code ?? c._id.slice(0, 6).toUpperCase(),
-        audience: c.audience ?? "police",
-        title: c.title,
-        sub: c.sub ?? "",
-        duration: c.duration ?? "",
-        format: c.format ?? "",
-        price: c.price ?? "",
-      }))
-    : FALLBACK;
+  const courses = withAddedCourses(sanity.length > 0 ? sanity.map(fromSanity) : FALLBACK);
 
   return (
     <>
+      <JsonLd data={courses.map(courseLd)} />
       {/* Hero */}
       <section className="py-20 border-b border-line">
         <div className="max-w-page mx-auto px-6 lg:px-10">
@@ -108,10 +102,16 @@ export default async function TrainingPage() {
                       {c.duration && <span className="pill">{c.duration}</span>}
                       {c.format && <span className="pill">{c.format}</span>}
                     </div>
+                    {c.related && (
+                      <Link href={c.related.href} className="mono text-xs text-accent uppercase tracking-wider inline-flex mb-6">
+                        {c.related.label}
+                      </Link>
+                    )}
                     <div className="flex items-center justify-between pt-6 border-t border-line">
                       <div className="display text-xl num">{c.price}</div>
                       <Link href="/contact" className="mono text-xs text-accent uppercase tracking-wider">Enquire →</Link>
                     </div>
+
                   </div>
                 ))}
               </div>

@@ -13,6 +13,7 @@ export const contactSchema = z.object({
     'data-recovery',
     'training',
     'other',
+    'incident',
     'ai-incident',
     'ai-risk-call',
     'retainer',

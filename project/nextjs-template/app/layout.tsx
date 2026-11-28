@@ -2,7 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { orgLd, websiteLd } from "@/lib/jsonld";
+import EmergencyStrip from "@/components/EmergencyStrip";
 import { getCourses } from "@/lib/sanity";
+import { courseCountFrom } from "@/lib/courses";
 import "./globals.css";
 
 const inter = Inter({
@@ -57,19 +61,22 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Real course count for the Academy menu (P1.7). 14 matches the live dataset if Sanity is unreachable.
+  // Real course count for the Academy menu (P1.7), including spec courses not yet in Sanity (P2.2).
   const courses = await getCourses();
-  const courseCount = courses.length > 0 ? courses.length : 14;
+  const courseCount = courseCountFrom(courses);
   return (
     <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('ce-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('ce-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');if(localStorage.getItem('ce-strip')==='dismissed')document.documentElement.setAttribute('data-strip','off');}catch(e){}})();`,
           }}
         />
       </head>
       <body className="bg-ink text-white">
+        {/* Site-wide Organization and WebSite structured data (P2.5). */}
+        <JsonLd data={[orgLd(), websiteLd()]} />
+        <EmergencyStrip />
         <Header courseCount={courseCount} />
         <main>{children}</main>
         <Footer />

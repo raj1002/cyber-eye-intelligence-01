@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { img, articleImageBySlug, caseImageByLabel, caseImageFromId } from '@/lib/image-manifest';
+import NotifyMeForm from '@/components/NotifyMeForm';
 
 export interface KnowledgeCaseFile {
   id: string;
@@ -31,6 +32,9 @@ export interface KnowledgeWhitepaper {
   sub: string;
   year: string;
   pdfUrl?: string;
+  /** P2.3: not published yet. Shows a Coming soon tag and a Notify me field. */
+  comingSoon?: boolean;
+  related?: { code: string; label: string };
 }
 
 export interface KnowledgeBlog {
@@ -249,14 +253,31 @@ function KnowledgeInner({ caseFiles, articles, whitepapers, blogs }: Props) {
             ) : (
               <div className="grid md:grid-cols-2 gap-6">
                 {visibleWhitepapers.map((w) => (
-                  <div key={w.code} className="card card-hover p-8">
+                  <div key={w.code} id={`wp-${w.code}`} className="card card-hover p-8 scroll-mt-24">
                     <div className="flex items-start justify-between mb-6">
-                      <div className="mono text-accent text-xs">{w.code} · {w.year}</div>
-                      <span className="hex" />
+                      <div className="mono text-accent text-xs">{w.comingSoon ? w.code : `${w.code} · ${w.year}`}</div>
+                      {w.comingSoon ? <span className="pill pill-on">Coming soon</span> : <span className="hex" />}
                     </div>
                     <h3 className="text-2xl font-medium mb-3 leading-snug">{w.title}</h3>
-                    <p className="text-mute leading-relaxed mb-8">{w.sub}</p>
-                    {w.pdfUrl
+                    {w.sub && <p className="text-mute leading-relaxed mb-8">{w.sub}</p>}
+                    {w.comingSoon ? (
+                      <div className="mt-6 space-y-5">
+                        <NotifyMeForm paper={w.code} />
+                        {w.related && (
+                          <div className="pt-5 border-t border-line">
+                            <span className="text-sm text-mute">Read now: </span>
+                            {/* Clears the year filter first, so the related paper is on the page to scroll to. */}
+                            <a
+                              href={`#wp-${w.related.code}`}
+                              onClick={() => setWpYear('all')}
+                              className="mono text-xs text-accent uppercase tracking-wider"
+                            >
+                              {w.related.label} →
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    ) : w.pdfUrl
                       ? <a href={w.pdfUrl} target="_blank" rel="noopener noreferrer" className="mono text-xs text-accent uppercase tracking-wider">Download PDF →</a>
                       : <Link href="/contact" className="mono text-xs text-accent uppercase tracking-wider">Request PDF →</Link>
                     }

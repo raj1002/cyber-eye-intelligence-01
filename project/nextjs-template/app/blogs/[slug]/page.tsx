@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBlogBySlug, getBlogs } from "@/lib/sanity";
+import JsonLd from "@/components/JsonLd";
+import { articleLd, isoDate } from "@/lib/jsonld";
 
 export const revalidate = 60;
 
@@ -40,9 +42,17 @@ export default async function BlogDetailPage({ params }: { params: { slug: strin
     ?? (sanityBlog?.publishedAt ? new Date(sanityBlog.publishedAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "");
   const date = sanityDate || fallback?.date || "";
   const body = sanityBlog?.body as { _type: string; children?: { text: string }[] }[] | undefined;
+  const published = isoDate(sanityBlog?.publishedAt) ?? isoDate(date);
+  const jsonLd = articleLd({
+    headline: title,
+    path: `/blogs/${params.slug}`,
+    datePublished: published,
+    dateModified: isoDate(sanityBlog?._updatedAt) ?? published,
+  });
 
   return (
     <>
+      <JsonLd data={jsonLd} />
       <section className="py-20 border-b border-line">
         <div className="max-w-page mx-auto px-6 lg:px-10">
           <div className="label mb-6">

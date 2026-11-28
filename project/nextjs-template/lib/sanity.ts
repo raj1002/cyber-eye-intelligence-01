@@ -66,6 +66,7 @@ export interface SanityCourse {
 export interface SanityArticle {
   _id: string;
   _type: 'article';
+  _updatedAt?: string;
   slug?: { current: string };
   type?: string;
   readTime?: string;
@@ -91,6 +92,7 @@ export interface SanityWhitepaper {
 export interface SanityBlog {
   _id: string;
   _type: 'blog';
+  _updatedAt?: string;
   slug?: { current: string };
   date?: string;
   title: string;
@@ -240,7 +242,7 @@ export async function getArticles(): Promise<SanityArticle[]> {
   try {
     return await sanityClient.fetch<SanityArticle[]>(
       `*[_type == "article"] | order(publishedAt desc) {
-        _id, _type, slug, type, readTime, date, title, label, body, publishedAt, seoTitle, seoDescription
+        _id, _type, _updatedAt, slug, type, readTime, date, title, label, body, publishedAt, seoTitle, seoDescription
       }`,
       {},
       { next: { revalidate: 60 } }
@@ -254,7 +256,7 @@ export async function getArticleBySlug(slug: string): Promise<SanityArticle | nu
   try {
     return await sanityClient.fetch<SanityArticle | null>(
       `*[_type == "article" && slug.current == $slug][0] {
-        _id, _type, slug, type, readTime, date, title, label, body, publishedAt, seoTitle, seoDescription
+        _id, _type, _updatedAt, slug, type, readTime, date, title, label, body, publishedAt, seoTitle, seoDescription
       }`,
       { slug },
       { next: { revalidate: 60 } }
@@ -280,7 +282,7 @@ export async function getBlogs(): Promise<SanityBlog[]> {
   try {
     return await sanityClient.fetch<SanityBlog[]>(
       `*[_type == "blog"] | order(publishedAt desc) {
-        _id, _type, slug, date, title, readTime, body, seoTitle, seoDescription, publishedAt
+        _id, _type, _updatedAt, slug, date, title, readTime, body, seoTitle, seoDescription, publishedAt
       }`,
       {},
       { next: { revalidate: 60 } }
@@ -294,7 +296,7 @@ export async function getBlogBySlug(slug: string): Promise<SanityBlog | null> {
   try {
     return await sanityClient.fetch<SanityBlog | null>(
       `*[_type == "blog" && slug.current == $slug][0] {
-        _id, _type, slug, date, title, readTime, body, seoTitle, seoDescription, publishedAt
+        _id, _type, _updatedAt, slug, date, title, readTime, body, seoTitle, seoDescription, publishedAt
       }`,
       { slug },
       { next: { revalidate: 60 } }
