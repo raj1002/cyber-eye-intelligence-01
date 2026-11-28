@@ -2,14 +2,15 @@ import Link from "next/link";
 import { getServiceFamilies } from "@/lib/sanity";
 import PinnedScrub from "@/components/parallax/PinnedScrub";
 import FadeIn from "@/components/FadeIn";
-import { DF09 } from "@/lib/ai-positioning";
+import { DF09, ADDED_SERVICE_LINES } from "@/lib/ai-positioning";
 
 // Presentational mappings that don't belong in the CMS
 const COLS: Record<string, string> = {
   "digital-forensics": "lg:grid-cols-4",
   "digital-intelligence": "lg:grid-cols-4",
   "managed-security": "lg:grid-cols-4",
-  "managed-forensics": "lg:grid-cols-3",
+  // 6 lines + the 2-column "For you?" card fill two rows of four.
+  "managed-forensics": "lg:grid-cols-4",
   "data-recovery": "lg:grid-cols-3",
 };
 const BG: Record<string, string> = {
@@ -128,6 +129,12 @@ function withDf09(familyId: string, services: ServiceCard[]): ServiceCard[] {
   return [{ code: DF09.code, title: DF09.title, desc: DF09.cardLine, href: DF09.path, isNew: true }, ...rest];
 }
 
+// P2.1: add the new lines at the end of their family, unless Sanity already lists them.
+function withAddedLines(familyId: string, services: ServiceCard[]): ServiceCard[] {
+  const added = (ADDED_SERVICE_LINES[familyId] ?? []).filter((a) => !services.some((s) => s.title === a.title));
+  return [...services, ...added];
+}
+
 export default async function ServicesPage() {
   const sanity = await getServiceFamilies();
   const rawFamilies = sanity.length > 0
@@ -150,7 +157,7 @@ export default async function ServicesPage() {
         };
       })
     : FALLBACK;
-  const families = rawFamilies.map((f) => ({ ...f, services: withDf09(f.id, f.services as ServiceCard[]) }));
+  const families = rawFamilies.map((f) => ({ ...f, services: withAddedLines(f.id, withDf09(f.id, f.services as ServiceCard[])) }));
 
   return (
     <>
@@ -209,7 +216,7 @@ export default async function ServicesPage() {
                 </div>
               ))}
               {f.id === "managed-forensics" && (
-                <div className="card p-6 bg-accent text-ink">
+                <div className="card p-6 bg-accent text-ink md:col-span-2">
                   <div className="mono text-xs mb-8 opacity-70">→ For you?</div>
                   <h3 className="text-lg font-medium mb-2">Stand up your forensic capability.</h3>
                   <p className="text-sm leading-relaxed opacity-80">A discovery call sets the scope, infrastructure and SLA. We&rsquo;ll tell you if you don&rsquo;t need this.</p>
