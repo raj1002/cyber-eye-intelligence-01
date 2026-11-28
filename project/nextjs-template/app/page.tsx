@@ -554,7 +554,7 @@ export default async function Home() {
               </p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Link href="/contact" className="btn-primary">Open a case →</Link>
-                <a href="tel:+919833565665" className="btn-ghost">+91 98335 65665</a>
+                <Link href="/contact?type=incident" className="btn-ghost">Open an incident</Link>
               </div>
             </div>
           </div></FadeIn>
