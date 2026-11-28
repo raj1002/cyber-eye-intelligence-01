@@ -209,3 +209,12 @@ export const ADDED_SERVICE_LINES: Record<string, { code: string; title: string; 
     },
   ],
 };
+
+// P2.4 emergency strip, shown above the header on every page.
+// With the strip live, the phone CTA appears only here and on the DF-09 page.
+export const EMERGENCY_STRIP = {
+  lead: 'Under attack right now?',
+  body: 'An examiner is on the line 24/7.',
+  linkLabel: 'Open an incident →',
+  href: '/contact?type=incident',
+} as const;

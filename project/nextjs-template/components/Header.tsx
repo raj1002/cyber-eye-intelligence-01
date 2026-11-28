@@ -289,9 +289,6 @@ export default function Header({ courseCount }: { courseCount: number }) {
                 </svg>
               )}
             </button>
-            <a href="tel:+919833565665" className="hidden md:inline-flex btn-ghost text-xs px-4 py-2">
-              +91 98335 65665
-            </a>
             <Link href="/contact" className="hidden lg:inline-flex btn-primary text-xs px-4 py-2">
               Open a Case →
             </Link>
@@ -441,7 +438,6 @@ export default function Header({ courseCount }: { courseCount: number }) {
         </div>
         <div style={{ margin: '16px 12px 4px', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <Link href="/contact" onClick={() => setNavOpen(false)} className="btn-primary text-center justify-center">Open a case →</Link>
-          <a href="tel:+919833565665" className="btn-ghost text-center justify-center">+91 98335 65665</a>
         </div>
       </aside>
     </>

@@ -828,3 +828,41 @@ details[open] summary .chev { transform: rotate(45deg); }
 }
 #hero-parallax .hero-lede { color: #D4D4D8; }
 #hero-parallax .hero-lede strong { color: #FFFFFF; }
+
+/* P2.4 emergency strip. accent-dim (#0A6E51) with white text is 6.1:1, in both themes,
+   so the colours are set here rather than with text-white (light theme turns that dark). */
+.emergency-strip {
+  background: #0A6E51;
+  color: #FFFFFF;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.emergency-strip .strip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.25);
+}
+.emergency-strip .strip-link {
+  color: #FFFFFF;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255,255,255,0.5);
+  white-space: nowrap;
+}
+.emergency-strip .strip-link:hover { text-decoration-color: #FFFFFF; }
+.emergency-strip .strip-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  color: #FFFFFF;
+}
+.emergency-strip .strip-close:hover { background: rgba(255,255,255,0.12); }
+.emergency-strip a:focus-visible,
+.emergency-strip button:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+html[data-strip="off"] .emergency-strip { display: none; }
