@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { getSectors, getSectorBySlug } from "@/lib/sanity";
+import { SECTOR_SERVICES, SECTOR_SERVICES_CTA } from "@/lib/sector-services";
 import { img, sectorImageBySlug } from "@/lib/image-manifest";
 
 const FALLBACK = [
@@ -43,6 +44,7 @@ export default async function SectorDetailPage({ params }: { params: { slug: str
     : FALLBACK.find((s) => s.slug === params.slug);
 
   if (!sector) notFound();
+  const services = SECTOR_SERVICES[sector.slug];
 
   return (
     <>
@@ -70,6 +72,41 @@ export default async function SectorDetailPage({ params }: { params: { slug: str
           </div>
         </div>
       </section>
+
+      {services && (
+        <section className="py-16 border-b border-line">
+          <div className="max-w-page mx-auto px-6 lg:px-10">
+            <div className="label mb-6">[ What we do for you ]</div>
+            <h2 className="display text-5xl mb-12">What we do <span className="text-accent">for you.</span></h2>
+            <div className="grid lg:grid-cols-12 gap-4">
+              <div className="min-w-0 lg:col-span-7 card p-8">
+                <div className="label mb-6">Services</div>
+                <ol className="space-y-4">
+                  {services.whatWeDo.map((item, i) => (
+                    <li key={item} className="flex gap-4 border-b border-line pb-4 last:border-0 last:pb-0">
+                      <span className="mono text-accent text-xs pt-1 w-6 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="text-lg">{item}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="min-w-0 lg:col-span-5 grid gap-4">
+                <div className="card p-8">
+                  <div className="label mb-4">AI threats we handle</div>
+                  <p className="text-mute leading-relaxed">{services.aiThreats}</p>
+                </div>
+                <div className="card p-8">
+                  <div className="label mb-4">How to engage us</div>
+                  <p className="text-mute leading-relaxed">{services.engage}</p>
+                </div>
+              </div>
+            </div>
+            <Link href={SECTOR_SERVICES_CTA.href} className="mono text-xs text-accent uppercase tracking-wider mt-8 inline-flex">
+              {SECTOR_SERVICES_CTA.label}
+            </Link>
+          </div>
+        </section>
+      )}
 
       <section className="py-16">
         <div className="max-w-page mx-auto px-6 lg:px-10">
