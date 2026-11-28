@@ -7,6 +7,7 @@ import VoicesMarquee from "@/components/parallax/VoicesMarquee";
 import InsightsRow from "@/components/parallax/InsightsRow";
 import FadeIn from "@/components/FadeIn";
 import CountUp from "@/components/CountUp";
+import { courseCountFrom } from "@/lib/courses";
 import { getServiceFamilies, getSectors, getTestimonials, getArticles, getSiteSettings, getCourses } from "@/lib/sanity";
 import JsonLd from "@/components/JsonLd";
 import { orgLd, websiteLd } from "@/lib/jsonld";
@@ -60,8 +61,8 @@ export default async function Home() {
     getSiteSettings(),
     getCourses(),
   ]);
-  // Real course count from Sanity (P1.7). 14 matches the live dataset if Sanity is unreachable.
-  const courseCount = courses.length > 0 ? courses.length : 14;
+  // Real course count (P1.7), including spec courses not yet in Sanity (P2.2).
+  const courseCount = courseCountFrom(courses);
 
   const total = rawServices.length;
   const serviceFamilies = rawServices.length > 0

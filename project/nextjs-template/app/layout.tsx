@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EmergencyStrip from "@/components/EmergencyStrip";
 import { getCourses } from "@/lib/sanity";
+import { courseCountFrom } from "@/lib/courses";
 import "./globals.css";
 
 const inter = Inter({
@@ -58,9 +59,9 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Real course count for the Academy menu (P1.7). 14 matches the live dataset if Sanity is unreachable.
+  // Real course count for the Academy menu (P1.7), including spec courses not yet in Sanity (P2.2).
   const courses = await getCourses();
-  const courseCount = courses.length > 0 ? courses.length : 14;
+  const courseCount = courseCountFrom(courses);
   return (
     <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
       <head>
