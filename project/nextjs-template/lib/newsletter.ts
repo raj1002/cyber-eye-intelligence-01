@@ -2,7 +2,7 @@
 // Kit tag, so every issue goes only to that edition's subscribers.
 
 export interface Edition {
-  key: 'daily' | 'weekly' | 'monthly';
+  key: 'brief' | 'weekly' | 'monthly';
   name: string;
   cadence: string;
   desc: string;
@@ -12,11 +12,11 @@ export interface Edition {
 
 export const EDITIONS: Edition[] = [
   {
-    key: 'daily',
-    name: 'Daily Cyber Intelligence',
-    cadence: 'Three times a week',
+    key: 'brief',
+    name: 'Cyber Intelligence Brief (2 times a week)',
+    cadence: '2 times a week',
     desc: 'One threat, explained in a few minutes: what happened, how investigators prove it, and what to do about it.',
-    tag: 'daily-cyber-intelligence',
+    tag: 'cyber-intelligence-brief',
   },
   {
     key: 'weekly',

@@ -4,7 +4,7 @@ import { EDITIONS } from "@/lib/newsletter";
 
 export const metadata = {
   title: "Cyber Intelligence Newsletter — Cyber Eye Intelligence",
-  description: "Daily, Weekly and Monthly Cyber Intelligence, with no spam: threats, court rulings and fraud patterns in India, explained by working forensic examiners.",
+  description: "Cyber Intelligence Brief, Weekly and Monthly Cyber Intelligence, with no spam: threats, court rulings and fraud patterns in India, explained by working forensic examiners.",
 };
 
 export default function NewsletterPage() {
