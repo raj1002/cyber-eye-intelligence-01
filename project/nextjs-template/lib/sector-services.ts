@@ -1,4 +1,6 @@
 // "What we do for you" block on sector pages (spec P3.1, chats/ai-positioning.md).
+// Since 29 Nov 2026 this lives in Sanity (sector fields whatWeDo, aiThreats, engage); this copy
+// is the fallback for when Sanity is unreachable. Edit the content in the Studio, not here.
 // S/05, S/02 and S/03 shipped in Phase 2; S/01 and S/04 in Phase 3.
 // No prices or deal sizes here, by design.
 

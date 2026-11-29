@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getCourses } from "@/lib/sanity";
-import { fromSanity, withAddedCourses, type Course } from "@/lib/courses";
+import { fromSanity, withCourseLinks, type Course } from "@/lib/courses";
 import JsonLd from "@/components/JsonLd";
 import { courseLd } from "@/lib/jsonld";
 
@@ -17,6 +17,7 @@ const FALLBACK: Course[] = [
   { code: "CE-302", audience: "corporate", title: "Incident Response for Corporate Security", sub: "Hands-on IR drills: ransomware, BEC, data exfiltration. NIST and CERT-In aligned.", duration: "3 days", format: "In-person", price: "₹24,000" },
   { code: "CE-303", audience: "corporate", title: "Forensic Readiness Programme", sub: "Build a defensible evidence collection plan before an incident — policies, tools, chain of custody.", duration: "2 days", format: "In-person / Online", price: "₹18,000" },
   { code: "CE-304", audience: "corporate", title: "Cloud Forensics & SaaS Evidence", sub: "Acquire, preserve and present evidence from AWS, Azure, M365 and Google Workspace.", duration: "2 days", format: "In-person / Online", price: "₹20,000" },
+  { code: "CE-305", audience: "corporate", title: "Investigating & Containing AI-Driven Cyberattacks", sub: "For SOC teams, investigators and fraud units: deepfake detection, LLM breach response and how to preserve AI evidence for court.", duration: "3 days", format: "In-person / Online", price: "₹24,000" },
   { code: "CE-401", audience: "police", title: "Malware Reverse Engineering Basics", sub: "Static and dynamic analysis for investigators — identify ransomware families, C2 infrastructure.", duration: "3 days", format: "In-person", price: "₹20,000" },
   { code: "CE-402", audience: "corporate", title: "OSINT for Corporate Due Diligence", sub: "Vendor risk, competitor intelligence, fraudulent identity detection — structured OSINT workflow.", duration: "1 day", format: "Online", price: "₹9,000" },
 ];
@@ -34,7 +35,7 @@ export const metadata = {
 
 export default async function TrainingPage() {
   const sanity = await getCourses();
-  const courses = withAddedCourses(sanity.length > 0 ? sanity.map(fromSanity) : FALLBACK);
+  const courses = withCourseLinks(sanity.length > 0 ? sanity.map(fromSanity) : FALLBACK);
 
   return (
     <>

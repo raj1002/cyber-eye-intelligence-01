@@ -1,7 +1,6 @@
-// New sector pages (spec P3.2, chats/ai-positioning.md). Same template as the five Sanity
-// sectors; copy is the spec's. Listed on /sectors, in the nav flyout and in the footer
-// (via SECTOR_ORDER); the homepage keeps its five cards. A Sanity sector with the same
-// slug takes over the page's title and intro once it exists.
+// Sectors S/06–S/08 (spec P3.2, chats/ai-positioning.md). Since 29 Nov 2026 their content
+// lives in Sanity; this copy is the fallback for when Sanity is unreachable, like the
+// FALLBACK lists on other pages. Edit the content in the Studio, not here.
 import type { SectorServices } from '@/lib/sector-services';
 
 export interface NewSector {
