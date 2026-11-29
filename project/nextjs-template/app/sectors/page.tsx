@@ -23,7 +23,7 @@ export default async function SectorsPage() {
   const sanity = await getSectors();
   const base = sanity.length > 0
     ? sanity.map((s, i) => ({
-        num: sectorCode(s.slug.current) ?? `S/${String(i + 1).padStart(2, "0")}`,
+        num: s.code ?? sectorCode(s.slug.current) ?? `S/${String(i + 1).padStart(2, "0")}`,
         title: s.title,
         sub: s.description ?? s.tagline ?? "",
         slug: s.slug.current,
