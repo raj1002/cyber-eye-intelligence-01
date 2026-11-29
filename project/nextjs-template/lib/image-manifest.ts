@@ -28,6 +28,7 @@ export const imageManifest = {
   "sector-bfsi-insurance":       { src: "/images/sector-bfsi-insurance.jpg",       alt: "BFSI and insurance fraud investigation services",                        width: 960,  height: 1200 },
   "sector-power-utilities":      { src: "/images/sector-power-utilities.jpg",      alt: "Electrical substation at dusk",                                          width: 960,  height: 1200 },
   "sector-telecom":              { src: "/images/sector-telecom.jpg",              alt: "Telecom transmission tower at night",                                    width: 960,  height: 1200 },
+  "sector-education":            { src: "/images/sector-education.jpg",            alt: "Police and armed forces officers in a hands-on cyber forensics training lab", width: 853,  height: 1066 },
   "insight-featured-hero":       { src: "/images/insight-featured-hero.jpg",       alt: "Featured forensic intelligence insight",                                 width: 1200, height: 960  },
   "article-ios18-apfs":          { src: "/images/article-ios18-apfs.jpg",          alt: "iOS 18 APFS encryption and WhatsApp data recovery",                     width: 1000, height: 600  },
   "article-bec-header":          { src: "/images/article-bec-header.jpg",          alt: "BEC fraud email header forensics workflow",                              width: 1000, height: 600  },
@@ -68,6 +69,7 @@ export const sectorImageBySlug: Record<string, ImageSlot> = {
   "bfsi-insurance":       "sector-bfsi-insurance",
   "power-utilities":      "sector-power-utilities",
   "telecom":              "sector-telecom",
+  "education":            "sector-education",
 };
 
 export const articleImageBySlug: Record<string, ImageSlot> = {
