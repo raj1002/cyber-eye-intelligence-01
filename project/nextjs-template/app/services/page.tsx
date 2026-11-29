@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getServiceFamilies } from "@/lib/sanity";
 import PinnedScrub from "@/components/parallax/PinnedScrub";
 import FadeIn from "@/components/FadeIn";
-import { DF09, ADDED_SERVICE_LINES } from "@/lib/ai-positioning";
+import { DF09 } from "@/lib/ai-positioning";
 
 // Presentational mappings that don't belong in the CMS
 const COLS: Record<string, string> = {
@@ -77,6 +77,7 @@ const FALLBACK = [
       { code: "MSS-12", title: "Identity & Access Management (IAM)", desc: "Implement and manage access controls." },
       { code: "MSS-13", title: "User & Entity Behaviour Analytics (UEBA)", desc: "Mitigate insider threats. Detect compromised accounts and abnormal behaviour." },
       { code: "MSS-14", title: "Compliance Monitoring & Reporting", desc: "Continuous alignment with industry regulations and proactive reporting." },
+      { code: "MSS-15", title: "AI Threat Hunting", desc: "Continuous hunting for prompt-injection attempts, unusual LLM and AI-API use, and AI-generated phishing across your estate." },
     ],
   },
   {
@@ -90,6 +91,7 @@ const FALLBACK = [
       { code: "MDF-03", title: "End-to-End Digital Investigations", desc: "Evidence collection, deep analysis, incident response and reporting." },
       { code: "MDF-04", title: "Tailored Training Solutions", desc: "Hands-on training and workshops — arm your team with essential skills." },
       { code: "MDF-05", title: "Agile Incident Response", desc: "Specialised rapid-response team for swift, precise action." },
+      { code: "MDF-06", title: "Air-gapped AI-assisted triage (pilot)", desc: "CE/VectorAI Stage 1 triage on local models, inside your network or our lab, with examiner review. Available to pilot clients." },
     ],
   },
   {
@@ -129,12 +131,6 @@ function withDf09(familyId: string, services: ServiceCard[]): ServiceCard[] {
   return [{ code: DF09.code, title: DF09.title, desc: DF09.cardLine, href: DF09.path, isNew: true }, ...rest];
 }
 
-// P2.1: add the new lines at the end of their family, unless Sanity already lists them.
-function withAddedLines(familyId: string, services: ServiceCard[]): ServiceCard[] {
-  const added = (ADDED_SERVICE_LINES[familyId] ?? []).filter((a) => !services.some((s) => s.title === a.title));
-  return [...services, ...added];
-}
-
 export default async function ServicesPage() {
   const sanity = await getServiceFamilies();
   const rawFamilies = sanity.length > 0
@@ -157,7 +153,7 @@ export default async function ServicesPage() {
         };
       })
     : FALLBACK;
-  const families = rawFamilies.map((f) => ({ ...f, services: withAddedLines(f.id, withDf09(f.id, f.services as ServiceCard[])) }));
+  const families = rawFamilies.map((f) => ({ ...f, services: withDf09(f.id, f.services as ServiceCard[]) }));
 
   return (
     <>
