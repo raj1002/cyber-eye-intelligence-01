@@ -1,5 +1,5 @@
 // "What we do for you" block on sector pages (spec P3.1, chats/ai-positioning.md).
-// Phase 2 ships S/05, S/02 and S/03; S/01 and S/04 follow in Phase 3.
+// S/05, S/02 and S/03 shipped in Phase 2; S/01 and S/04 in Phase 3.
 // No prices or deal sizes here, by design.
 
 export interface SectorServices {
@@ -45,5 +45,28 @@ export const SECTOR_SERVICES: Record<string, SectorServices> = {
     ],
     aiThreats: 'Voice-clone payment fraud, compromised enterprise chatbots and copilots, AI-written phishing',
     engage: 'Direct, or through your law firm or cyber insurer',
+  },
+  // S/01
+  'law-enforcement': {
+    whatWeDo: [
+      'Overflow examinations of seized phones, computers and locked devices',
+      'Scene-response teams for BNSS s.176(3)',
+      'Examiners embedded in your cyber cell',
+      'CDR and IPDR analysis',
+      'BSA s.63 certificates and court testimony',
+    ],
+    aiThreats: 'Deepfake and voice-clone evidence in extortion, sextortion and impersonation cases',
+    engage: 'Rate contracts, GeM, police modernisation funds',
+  },
+  // S/04
+  government: {
+    whatWeDo: [
+      'Overflow rate contracts for state and central forensic labs',
+      'Embedded examiners',
+      'Lab Operate: we staff and run a lab for you (3–4 examiners plus QA)',
+      'Incident response for departments',
+    ],
+    aiThreats: 'Deepfakes of officials, AI-driven attacks on public systems',
+    engage: 'Tender, rate contract, GeM',
   },
 };
