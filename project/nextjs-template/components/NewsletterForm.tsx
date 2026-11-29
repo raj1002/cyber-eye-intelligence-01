@@ -14,14 +14,19 @@ function SubmitButton() {
   );
 }
 
-export default function NewsletterForm() {
+type Props = {
+  /** Short form for the homepage: editions as one-line chips, no descriptions. */
+  compact?: boolean;
+};
+
+export default function NewsletterForm({ compact = false }: Props) {
   const [state, action] = useFormState(subscribeNewsletter, null);
 
   if (state?.success) {
     return (
-      <div className="card p-8 lg:p-10" role="status">
+      <div className={compact ? 'card p-6 lg:p-8' : 'card p-8 lg:p-10'} role="status">
         <div className="label mb-4">[ Subscribed ]</div>
-        <h2 className="display text-3xl mb-3">You&rsquo;re on the list.</h2>
+        <p className="display text-3xl mb-3">You&rsquo;re on the list.</p>
         <p className="text-mute">
           {state.editions?.length ? <>You&rsquo;ll receive {state.editions.join(', ')}. </> : null}
           Every email has a one-click unsubscribe link.
@@ -31,10 +36,23 @@ export default function NewsletterForm() {
   }
 
   return (
-    <form action={action} className="card p-8 lg:p-10 space-y-6">
+    <form action={action} className={compact ? 'card p-6 lg:p-8 space-y-5' : 'card p-8 lg:p-10 space-y-6'}>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <fieldset>
         <legend className="label mb-4">Choose your editions</legend>
+        {compact ? (
+          <div className="flex flex-wrap gap-3">
+            {EDITIONS.map((e) => (
+              <label key={e.key} className="edition-option card px-4 py-3 flex items-center gap-3 cursor-pointer text-sm">
+                <input type="checkbox" name="editions" value={e.key} className="w-4 h-4 accent-accent shrink-0" />
+                <span>
+                  {e.name}
+                  {!e.name.includes(e.cadence) && <span className="text-mute"> ({e.cadence.toLowerCase()})</span>}
+                </span>
+              </label>
+            ))}
+          </div>
+        ) : (
         <div className="grid gap-3">
           {EDITIONS.map((e) => (
             <label key={e.key} className="edition-option card p-5 flex gap-4 cursor-pointer">
@@ -52,12 +70,13 @@ export default function NewsletterForm() {
             </label>
           ))}
         </div>
+        )}
       </fieldset>
       <div>
-        <label htmlFor="newsletter-email" className="label block mb-2">Work email</label>
+        <label htmlFor={compact ? 'newsletter-email-quick' : 'newsletter-email'} className="label block mb-2">Work email</label>
         <div className="flex flex-wrap gap-3">
           <input
-            id="newsletter-email"
+            id={compact ? 'newsletter-email-quick' : 'newsletter-email'}
             type="email"
             name="email"
             required

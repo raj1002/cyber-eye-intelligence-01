@@ -7,6 +7,7 @@ import VoicesMarquee from "@/components/parallax/VoicesMarquee";
 import InsightsRow from "@/components/parallax/InsightsRow";
 import FadeIn from "@/components/FadeIn";
 import CountUp from "@/components/CountUp";
+import NewsletterForm from "@/components/NewsletterForm";
 import { courseCountFrom } from "@/lib/courses";
 import { getServiceFamilies, getSectors, getTestimonials, getArticles, getSiteSettings, getCourses } from "@/lib/sanity";
 import { orderBySector, sectorCode } from "@/lib/sectors";
@@ -536,6 +537,23 @@ export default async function Home() {
       {/* INSIGHTS */}
       <section className="py-24">
         <InsightsRow articles={articles} />
+      </section>
+
+      {/* NEWSLETTER: quick sign-up; the full page is /newsletter */}
+      <section id="newsletter" aria-labelledby="newsletter-h" className="py-24 border-t border-line scroll-mt-20">
+        <div className="max-w-page mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-5">
+            <div className="label mb-4">[ Newsletter ]</div>
+            <h2 id="newsletter-h" className="display text-4xl lg:text-5xl mb-5">Cyber intelligence, <span className="text-accent">in your inbox.</span></h2>
+            <p className="text-mute leading-relaxed mb-6">
+              Real threats, explained by the examiners who investigate them. Pick the editions you want.
+            </p>
+            <Link href="/newsletter" className="mono text-xs uppercase tracking-wider text-accent hover:underline">What each edition covers →</Link>
+          </div>
+          <div className="lg:col-span-7">
+            <NewsletterForm compact />
+          </div>
+        </div>
       </section>
 
       {/* FINAL CTA */}
