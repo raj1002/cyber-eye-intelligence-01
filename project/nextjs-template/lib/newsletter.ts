@@ -14,7 +14,7 @@ export const EDITIONS: Edition[] = [
   {
     key: 'daily',
     name: 'Daily Cyber Intelligence',
-    cadence: 'Every weekday',
+    cadence: 'Three times a week',
     desc: 'One threat, explained in a few minutes: what happened, how investigators prove it, and what to do about it.',
     tag: 'daily-cyber-intelligence',
   },
@@ -34,7 +34,10 @@ export const EDITIONS: Edition[] = [
   },
 ];
 
-// Opt-in notice shown under the form. DRAFT: needs Legal's review (Pooja R. Mankoj)
-// before the page is linked from the site.
+// Opt-in notice shown under the form. Approved by Legal (Pooja R. Mankoj), 29 Nov 2026:
+// don't change the wording without her review.
+// Shown beside the form; a promise, not part of the legal notice.
+export const NO_SPAM_LINE = 'No spam, ever. Only the editions you pick.';
+
 export const NEWSLETTER_CONSENT_TEXT =
   'We’ll use your email only to send the editions you choose. Issues may include clearly labelled sponsored content. Unsubscribe from any email with one click. We don’t sell your email; it is stored with our email provider, Kit.';

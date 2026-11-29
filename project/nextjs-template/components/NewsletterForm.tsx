@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useFormState, useFormStatus } from 'react-dom';
 import { subscribeNewsletter } from '@/app/newsletter/actions';
-import { EDITIONS, NEWSLETTER_CONSENT_TEXT } from '@/lib/newsletter';
+import { EDITIONS, NEWSLETTER_CONSENT_TEXT, NO_SPAM_LINE } from '@/lib/newsletter';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -64,6 +64,7 @@ export default function NewsletterForm() {
           />
           <SubmitButton />
         </div>
+        <p className="text-sm text-accent mt-3">{NO_SPAM_LINE}</p>
       </div>
       {state?.success === false && state.error && (
         <p className="text-sm text-red-400" role="alert">{state.error}</p>
