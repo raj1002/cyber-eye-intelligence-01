@@ -4,6 +4,7 @@ import FadeIn from "@/components/FadeIn";
 import CountUp from "@/components/CountUp";
 import { getSectors } from "@/lib/sanity";
 import { orderBySector, sectorCode } from "@/lib/sectors";
+import { NEW_SECTORS } from "@/lib/new-sectors";
 
 const FALLBACK = [
   { num: "S/01", title: "Law Enforcement & Police", sub: "Cyber cells, anti-fraud units, SIT support. Backlog clearance, mobile triage, training.", slug: "law-enforcement" },
@@ -15,19 +16,24 @@ const FALLBACK = [
 
 export const metadata = {
   title: "Sectors — Cyber Eye Intelligence",
-  description: "Built for adversarial environments. Digital forensics for law enforcement, legal, corporate, government and BFSI sectors.",
+  description: "Built for adversarial environments. Digital forensics for law enforcement, legal, corporate, government, BFSI, power and utilities, telecom and education.",
 };
 
 export default async function SectorsPage() {
   const sanity = await getSectors();
-  const sectors = orderBySector(sanity.length > 0
+  const base = sanity.length > 0
     ? sanity.map((s, i) => ({
         num: sectorCode(s.slug.current) ?? `S/${String(i + 1).padStart(2, "0")}`,
         title: s.title,
         sub: s.description ?? s.tagline ?? "",
         slug: s.slug.current,
       }))
-    : FALLBACK);
+    : FALLBACK;
+  // P3.2: S/06–S/08, unless Sanity already has them.
+  const added = NEW_SECTORS
+    .filter((n) => !base.some((b) => b.slug === n.slug))
+    .map((n) => ({ num: n.code, title: n.title, sub: n.intro, slug: n.slug }));
+  const sectors = orderBySector([...base, ...added]);
 
   return (
     <>
@@ -57,7 +63,7 @@ export default async function SectorsPage() {
             <Link href="/contact" className="card card-hover p-8 bg-accent text-ink block hover:bg-accent">
               <div className="mono text-xs mb-12 opacity-70">→ For you?</div>
               <h3 className="display text-3xl mb-3">Talk to an examiner.</h3>
-              <p className="leading-relaxed mb-6 opacity-80">Healthcare, education, media, manufacturing — we support adversarial casework across sectors.</p>
+              <p className="leading-relaxed mb-6 opacity-80">Healthcare, media, manufacturing — we support adversarial casework across sectors.</p>
               <div className="mono text-sm font-medium">Contact us →</div>
             </Link>
           </FadeIn>

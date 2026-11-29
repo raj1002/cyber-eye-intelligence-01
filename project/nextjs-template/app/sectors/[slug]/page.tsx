@@ -5,6 +5,9 @@ import { getSectors, getSectorBySlug } from "@/lib/sanity";
 import { SECTOR_SERVICES, SECTOR_SERVICES_CTA } from "@/lib/sector-services";
 import { img, sectorImageBySlug } from "@/lib/image-manifest";
 import { sectorCode } from "@/lib/sectors";
+import { NEW_SECTORS, newSectorBySlug, newSectorSeoTitle } from "@/lib/new-sectors";
+import JsonLd from "@/components/JsonLd";
+import { serviceLd, breadcrumbLd } from "@/lib/jsonld";
 
 const FALLBACK = [
   { slug: "law-enforcement", num: "S/01", title: "Law Enforcement & Police", sub: "Cyber cells, anti-fraud units, SIT support. Backlog clearance, mobile triage, specialist training for investigators." },
@@ -16,11 +19,15 @@ const FALLBACK = [
 
 export async function generateStaticParams() {
   const sanity = await getSectors();
-  if (sanity.length > 0) return sanity.map((s) => ({ slug: s.slug.current }));
-  return FALLBACK.map((s) => ({ slug: s.slug }));
+  const slugs = sanity.length > 0 ? sanity.map((s) => s.slug.current) : FALLBACK.map((s) => s.slug);
+  // P3.2 sectors not (yet) in Sanity.
+  const added = NEW_SECTORS.map((s) => s.slug).filter((slug) => !slugs.includes(slug));
+  return [...slugs, ...added].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
+  const added = newSectorBySlug(params.slug);
+  if (added) return { title: { absolute: newSectorSeoTitle(added) }, description: added.intro };
   const sanity = await getSectorBySlug(params.slug);
   if (sanity) {
     return {
@@ -43,32 +50,59 @@ export default async function SectorDetailPage({ params }: { params: { slug: str
         sub: sanity.description ?? sanity.tagline ?? "",
       }
     : FALLBACK.find((s) => s.slug === params.slug);
+  const added = newSectorBySlug(params.slug);
+  const page = added
+    ? { slug: added.slug, num: added.code, title: added.title, sub: added.intro, headline: added.headline }
+    : sector
+      ? { ...sector, headline: "Forensics that holds." }
+      : undefined;
 
-  if (!sector) notFound();
-  const services = SECTOR_SERVICES[sector.slug];
+  if (!page) notFound();
+  const services = added?.services ?? SECTOR_SERVICES[page.slug];
+  const image = sectorImageBySlug[page.slug];
+  // P3.2: Service JSON-LD with the sector as audience, on the new sector pages.
+  const jsonLd = added
+    ? [
+        { ...serviceLd({ name: `${added.title} digital forensics & incident response`, description: added.intro, path: `/sectors/${added.slug}`, serviceType: "Digital forensics and incident response" }), audience: { "@type": "Audience", audienceType: added.title } },
+        breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Sectors", path: "/sectors" },
+          { name: added.title, path: `/sectors/${added.slug}` },
+        ]),
+      ]
+    : null;
 
   return (
     <>
+      {jsonLd && <JsonLd data={jsonLd} />}
       <section className="py-20 border-b border-line">
         <div className="max-w-page mx-auto px-6 lg:px-10">
           <div className="label mb-6">
             Home / <Link href="/sectors" className="hover:text-accent">Sectors</Link> /{" "}
-            <span className="text-white">{sector.title}</span>
+            <span className="text-white">{page.title}</span>
           </div>
           <div className="grid lg:grid-cols-12 gap-10">
             <div className="lg:col-span-7">
-              <div className="label mb-4">[ Sector · {sector.num} ]</div>
+              <div className="label mb-4">[ Sector · {page.num} ]</div>
               <h1 className="display text-6xl lg:text-7xl mb-6">
-                {sector.title}.<br /><span className="text-accent">Forensics that holds.</span>
+                {page.title}.<br /><span className="text-accent">{page.headline}</span>
               </h1>
-              <p className="text-lg text-mute max-w-xl mb-8 leading-relaxed">{sector.sub}</p>
+              <p className="text-lg text-mute max-w-xl mb-8 leading-relaxed">{page.sub}</p>
               <div className="flex flex-wrap gap-3">
                 <Link href="/contact" className="btn-primary">Request a partnership →</Link>
                 <Link href="/training" className="btn-ghost">Training catalogue</Link>
               </div>
             </div>
             <div className="lg:col-span-5">
-              {sectorImageBySlug[sector.slug] && <Image {...img(sectorImageBySlug[sector.slug])} alt={img(sectorImageBySlug[sector.slug]).alt} className="aspect-[4/5] rounded-card object-cover w-full" sizes="(max-width: 1024px) 100vw, 42vw" />}
+              {image ? (
+                <Image {...img(image)} alt={img(image).alt} className="aspect-[4/5] rounded-card object-cover w-full" sizes="(max-width: 1024px) 100vw, 42vw" />
+              ) : (
+                // New sectors have no photo yet: a quiet code panel keeps the hero balanced.
+                <div className="card relative overflow-hidden aspect-[4/5] hidden lg:flex items-end p-10" aria-hidden="true">
+                  <div className="absolute inset-0 ph-grid opacity-40" />
+                  <div className="relative display text-8xl text-accent num">{page.num}</div>
+                </div>
+              )}
             </div>
           </div>
         </div>

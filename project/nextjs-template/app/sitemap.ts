@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getServiceFamilies, getSectors } from '@/lib/sanity';
 import { DF09, SITE_URL } from '@/lib/ai-positioning';
+import { NEW_SECTORS } from '@/lib/new-sectors';
 
 // Date the DF-09 page content last changed. Update when its copy changes.
 const DF09_LASTMOD = new Date('2026-11-18');
@@ -49,6 +50,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  // P3.2 sectors live in code until they're in Sanity.
+  sectorSlugs = [...sectorSlugs, ...NEW_SECTORS.map((s) => s.slug).filter((s) => !sectorSlugs.includes(s))];
   const sectorRoutes: MetadataRoute.Sitemap = sectorSlugs.map((slug) => ({
     url: `${BASE_URL}/sectors/${slug}`,
     lastModified: now,
