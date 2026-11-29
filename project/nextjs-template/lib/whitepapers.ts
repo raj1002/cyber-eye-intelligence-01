@@ -27,3 +27,8 @@ export const COMING_SOON_WHITEPAPERS: ComingSoonWhitepaper[] = [
 // Shown next to the email field and stored with each sign-up (DPDP notice).
 export const NOTIFY_CONSENT_TEXT =
   'We will use your email only to tell you when this paper is published, then delete it.';
+
+/** Kit tag for a paper's Notify me list, e.g. "wp-04-notify". */
+export function notifyTagName(code: string): string {
+  return `${code.toLowerCase()}-notify`;
+}
