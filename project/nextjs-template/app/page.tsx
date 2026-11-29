@@ -256,7 +256,7 @@ export default async function Home() {
             <p className="text-xs text-stone leading-relaxed mb-5">{AI_BAND_STRIP.smallPrint}</p>
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               <Link href="/insights/ai-forensics-marketing" className="mono text-xs uppercase tracking-wider text-accent hover:underline">Why &ldquo;AI-powered forensics&rdquo; is mostly marketing →</Link>
-              <Link href="/knowledge?tab=whitepapers" className="mono text-xs uppercase tracking-wider text-accent hover:underline">WP-02 AI in Digital Forensics →</Link>
+              <Link href="/knowledge?tab=whitepapers#wp-WP-04" className="mono text-xs uppercase tracking-wider text-accent hover:underline">WP-04 Deepfake evidence admissibility (coming soon) →</Link>
             </div>
           </div>
         </div>
