@@ -873,3 +873,8 @@ html[data-strip="off"] .emergency-strip { display: none; }
 @media (max-height: 860px) {
   .nav-menu .menu-link .desc { display: none; }
 }
+
+/* Newsletter edition picker: the selected card takes the accent border. */
+.edition-option:has(input:checked) { border-color: #10B981; }
+.edition-option:has(input:focus-visible) { outline: 1px solid #10B981; outline-offset: 2px; }
+html[data-theme="light"] .edition-option:has(input:checked) { border-color: #0F8060; }
