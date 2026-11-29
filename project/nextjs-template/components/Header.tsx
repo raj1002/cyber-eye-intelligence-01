@@ -173,7 +173,7 @@ export default function Header({ courseCount }: { courseCount: number }) {
                   { idx: 'K/02', href: '/knowledge?tab=cases', title: 'Case Studies', desc: 'Redacted exhibits & outcomes.' },
                   { idx: 'K/03', href: '/knowledge?tab=whitepapers', title: 'Whitepapers', desc: 'Standards, methodology, compliance.' },
                   { idx: 'K/04', href: '/knowledge?tab=blogs', title: 'Blogs', desc: 'Lab notes, opinions, commentary.' },
-                  { idx: 'K/05', href: '/newsletter', title: 'Newsletter', desc: 'Daily, Weekly and Monthly Cyber Intelligence.' },
+                  { idx: 'K/05', href: '/newsletter', title: 'Newsletter', desc: 'Cyber Intelligence Brief, Weekly and Monthly.' },
                 ].map(item => (
                   <Link key={item.idx} href={item.href} className="menu-link" onClick={closeMenu}>
                     <span className="idx">{item.idx}</span>

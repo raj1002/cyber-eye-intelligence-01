@@ -42,7 +42,10 @@ export default function NewsletterForm() {
               <span className="min-w-0">
                 <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
                   <span className="text-lg font-medium">{e.name}</span>
-                  <span className="mono text-xs text-accent uppercase tracking-wider">{e.cadence}</span>
+                  {/* The Brief carries its cadence in its name, so the tag would repeat it. */}
+                  {!e.name.includes(e.cadence) && (
+                    <span className="mono text-xs text-accent uppercase tracking-wider">{e.cadence}</span>
+                  )}
                 </span>
                 <span className="block text-sm text-mute leading-relaxed">{e.desc}</span>
               </span>
