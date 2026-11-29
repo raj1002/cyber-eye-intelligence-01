@@ -115,6 +115,13 @@ function KnowledgeInner({ caseFiles, articles, whitepapers, blogs }: Props) {
     }
   }, [searchParams]);
 
+  // A link such as /knowledge?tab=whitepapers#wp-WP-04 lands before the tab has rendered
+  // its cards, so scroll to the card once it exists.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' });
+  }, [tab]);
+
   // Sorted + filtered data
   const sortedCases = [...caseFiles].sort((a, b) => {
     const aYear = parseInt(a.id.match(/\d{4}/)?.[0] ?? '0');
