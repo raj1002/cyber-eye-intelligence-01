@@ -1,6 +1,6 @@
 // Whitepapers announced in the positioning spec (chats/ai-positioning.md) but not yet
 // published. While a listed paper has no PDF (WP-04 is in Sanity without one), /knowledge
-// shows it with a "Coming soon" tag, a "Notify me" field and its related paper. Adding
+// shows it with a "Coming soon" tag, a "Notify me" field and, if set, a related paper. Adding
 // the PDF in the Studio turns it into a normal card.
 
 export interface ComingSoonWhitepaper {
@@ -8,8 +8,8 @@ export interface ComingSoonWhitepaper {
   title: string;
   sub: string;
   year: string;
-  /** Paper shown as related reading next to it. */
-  related: { code: string; label: string };
+  /** Paper shown as related reading next to it; only one that can be read now. */
+  related?: { code: string; label: string };
 }
 
 // P2.3
@@ -20,7 +20,7 @@ export const COMING_SOON_WHITEPAPERS: ComingSoonWhitepaper[] = [
     // The spec gives no summary line, so the card shows the title and the Notify me field only.
     sub: '',
     year: '2026',
-    related: { code: 'WP-02', label: 'WP-02 AI in Digital Forensics' },
+    // No related paper: WP-02 is not available to read yet.
   },
 ];
 
