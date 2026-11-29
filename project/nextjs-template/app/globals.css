@@ -866,3 +866,10 @@ details[open] summary .chev { transform: rotate(45deg); }
 .emergency-strip a:focus-visible,
 .emergency-strip button:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 html[data-strip="off"] .emergency-strip { display: none; }
+
+/* With 8 sectors the Sectors menu reaches ~790px. On shorter screens, drop the one-line
+   descriptions so every item and "All sectors" stay visible (overflow scrolling would
+   clip the menu's arrow and hover bridge). */
+@media (max-height: 860px) {
+  .nav-menu .menu-link .desc { display: none; }
+}
