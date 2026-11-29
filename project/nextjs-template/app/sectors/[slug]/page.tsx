@@ -26,48 +26,49 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const added = newSectorBySlug(params.slug);
-  if (added) return { title: { absolute: newSectorSeoTitle(added) }, description: added.intro };
-  const sanity = await getSectorBySlug(params.slug);
+  const [sanity, added] = [await getSectorBySlug(params.slug), newSectorBySlug(params.slug)];
   if (sanity) {
     return {
-      title: `${sanity.title} — Cyber Eye Intelligence`,
-      description: sanity.seoDescription ?? sanity.description ?? sanity.tagline ?? "",
+      title: sanity.seoTitle
+        ? { absolute: sanity.seoTitle }
+        : added ? { absolute: newSectorSeoTitle(added) } : `${sanity.title} — Cyber Eye Intelligence`,
+      description: sanity.seoDescription ?? sanity.description ?? sanity.tagline ?? added?.intro ?? "",
     };
   }
+  if (added) return { title: { absolute: newSectorSeoTitle(added) }, description: added.intro };
   const fb = FALLBACK.find((s) => s.slug === params.slug);
   if (!fb) return {};
   return { title: `${fb.title} — Cyber Eye Intelligence`, description: fb.sub };
 }
 
 export default async function SectorDetailPage({ params }: { params: { slug: string } }) {
+  // Sanity is the source; lib/new-sectors.ts and lib/sector-services.ts fill any field it
+  // doesn't have yet, and FALLBACK covers Sanity being unreachable.
   const sanity = await getSectorBySlug(params.slug);
-  const sector = sanity
-    ? {
-        slug: sanity.slug.current,
-        num: sectorCode(sanity.slug.current) ?? "",
-        title: sanity.title,
-        sub: sanity.description ?? sanity.tagline ?? "",
-      }
-    : FALLBACK.find((s) => s.slug === params.slug);
   const added = newSectorBySlug(params.slug);
-  const page = added
-    ? { slug: added.slug, num: added.code, title: added.title, sub: added.intro, headline: added.headline }
-    : sector
-      ? { ...sector, headline: "Forensics that holds." }
-      : undefined;
+  const fb = FALLBACK.find((s) => s.slug === params.slug);
+  if (!sanity && !added && !fb) notFound();
 
-  if (!page) notFound();
-  const services = added?.services ?? SECTOR_SERVICES[page.slug];
-  const image = sectorImageBySlug[page.slug];
+  const slug = params.slug;
+  const page = {
+    slug,
+    num: sanity?.code ?? sectorCode(slug) ?? added?.code ?? fb?.num ?? "",
+    title: sanity?.title ?? added?.title ?? fb?.title ?? "",
+    sub: sanity?.description ?? sanity?.tagline ?? added?.intro ?? fb?.sub ?? "",
+    headline: sanity?.headline ?? added?.headline ?? "Forensics that holds.",
+  };
+  const services = sanity?.whatWeDo?.length
+    ? { whatWeDo: sanity.whatWeDo, aiThreats: sanity.aiThreats ?? "", engage: sanity.engage ?? "" }
+    : added?.services ?? SECTOR_SERVICES[slug];
+  const image = sectorImageBySlug[slug];
   // P3.2: Service JSON-LD with the sector as audience, on the new sector pages.
   const jsonLd = added
     ? [
-        { ...serviceLd({ name: `${added.title} digital forensics & incident response`, description: added.intro, path: `/sectors/${added.slug}`, serviceType: "Digital forensics and incident response" }), audience: { "@type": "Audience", audienceType: added.title } },
+        { ...serviceLd({ name: `${page.title} digital forensics & incident response`, description: page.sub, path: `/sectors/${slug}`, serviceType: "Digital forensics and incident response" }), audience: { "@type": "Audience", audienceType: page.title } },
         breadcrumbLd([
           { name: "Home", path: "/" },
           { name: "Sectors", path: "/sectors" },
-          { name: added.title, path: `/sectors/${added.slug}` },
+          { name: page.title, path: `/sectors/${slug}` },
         ]),
       ]
     : null;
