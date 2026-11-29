@@ -1,14 +1,25 @@
 'use server';
 
-import { createHash } from 'crypto';
-import { headers } from 'next/headers';
 import { notifySchema } from '@/lib/schemas/notify';
-import { NOTIFY_CONSENT_TEXT, COMING_SOON_WHITEPAPERS } from '@/lib/whitepapers';
+import { COMING_SOON_WHITEPAPERS, notifyTagName } from '@/lib/whitepapers';
 
 export type NotifyState = { success: boolean; error?: string } | null;
 
-// P2.3: stores a "Notify me" sign-up in Supabase (table whitepaper_notify, see
-// supabase/migrations). Uses the REST API with the service-role key, server-side only.
+const KIT_API = 'https://api.kit.com/v4';
+const FAILED = 'Could not save your email. Please try again in a moment.';
+
+async function kit(path: string, key: string, body: unknown): Promise<Response> {
+  return fetch(`${KIT_API}${path}`, {
+    method: 'POST',
+    // The key goes in X-Kit-Api-Key; Kit treats an Authorization header as an OAuth token.
+    headers: { 'X-Kit-Api-Key': key, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(body),
+    cache: 'no-store',
+  });
+}
+
+// P2.3: adds a "Notify me" sign-up to Kit and tags it with the paper (e.g. wp-04-notify),
+// so the announcement can go to that tag only. Server-side only; the key never reaches the browser.
 export async function subscribeWhitepaper(_prev: NotifyState, formData: FormData): Promise<NotifyState> {
   // Honeypot: real visitors never see or fill this field.
   if (formData.get('website')) return { success: true };
@@ -18,42 +29,36 @@ export async function subscribeWhitepaper(_prev: NotifyState, formData: FormData
   const { email, paper } = parsed.data;
   if (!COMING_SOON_WHITEPAPERS.some((w) => w.code === paper)) return { success: false, error: 'Unknown paper' };
 
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) {
+  const key = process.env.KIT_API_KEY;
+  if (!key) {
     return { success: false, error: 'Sign-ups are not open yet. Please email enquiry@cybereyeintelligence.com.' };
   }
 
-  const h = headers();
-  const ip = (h.get('x-forwarded-for') ?? '').split(',')[0].trim();
-  const row = {
-    email,
-    paper_code: paper,
-    consent_text: NOTIFY_CONSENT_TEXT,
-    ip_hash: ip ? createHash('sha256').update(`${ip}|${paper}`).digest('hex') : null,
-    user_agent: (h.get('user-agent') ?? '').slice(0, 300) || null,
-  };
-
   try {
-    const res = await fetch(`${url}/rest/v1/whitepaper_notify?on_conflict=email,paper_code`, {
-      method: 'POST',
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        'Content-Type': 'application/json',
-        // Signing up twice is not an error: the second request is ignored.
-        Prefer: 'resolution=ignore-duplicates,return=minimal',
-      },
-      body: JSON.stringify(row),
-      cache: 'no-store',
-    });
-    if (!res.ok) {
+    // 1. Create the subscriber (an upsert: 201 new, 200 existing).
+    const sub = await kit('/subscribers', key, { email_address: email });
+    if (!sub.ok) {
       // Status only: never log the email address.
-      console.error('whitepaper_notify insert failed', res.status);
-      return { success: false, error: 'Could not save your email. Please try again in a moment.' };
+      console.error('kit create subscriber failed', sub.status);
+      return { success: false, error: sub.status === 422 ? 'Please enter a valid email address' : FAILED };
+    }
+
+    // 2. Find or create the paper's tag (same name returns the existing tag).
+    const tagRes = await kit('/tags', key, { name: notifyTagName(paper) });
+    const tagId = tagRes.ok ? ((await tagRes.json()) as { tag?: { id?: number } }).tag?.id : undefined;
+    if (!tagId) {
+      console.error('kit tag lookup failed', tagRes.status);
+      return { success: false, error: FAILED };
+    }
+
+    // 3. Tag the subscriber (201 tagged, 200 already tagged: signing up twice is fine).
+    const tagged = await kit(`/tags/${tagId}/subscribers`, key, { email_address: email });
+    if (!tagged.ok) {
+      console.error('kit tag subscriber failed', tagged.status);
+      return { success: false, error: FAILED };
     }
     return { success: true };
   } catch {
-    return { success: false, error: 'Could not save your email. Please try again in a moment.' };
+    return { success: false, error: FAILED };
   }
 }
