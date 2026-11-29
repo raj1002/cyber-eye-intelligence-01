@@ -216,25 +216,6 @@ export const RETAINER = {
   note: 'Unused hours can go toward readiness work or Cyber Eye Academy training. Extra hours are billed at the agreed hourly rate.',
 };
 
-// P2.1 added service lines. Appended to the end of each family's list on /services,
-// so they take the next code (MSS-15, MDF-06). Skipped if Sanity already has a line
-// with the same title, so adding them in the Studio later won't show them twice.
-export const ADDED_SERVICE_LINES: Record<string, { code: string; title: string; desc: string }[]> = {
-  'managed-security': [
-    {
-      code: 'MSS-15',
-      title: 'AI Threat Hunting',
-      desc: 'Continuous hunting for prompt-injection attempts, unusual LLM and AI-API use, and AI-generated phishing across your estate.',
-    },
-  ],
-  'managed-forensics': [
-    {
-      code: 'MDF-06',
-      title: 'Air-gapped AI-assisted triage (pilot)',
-      desc: 'CE/VectorAI Stage 1 triage on local models, inside your network or our lab, with examiner review. Available to pilot clients.',
-    },
-  ],
-};
 
 // P2.4 emergency strip, shown above the header on every page.
 // With the strip live, the phone CTA appears only here and on the DF-09 page.

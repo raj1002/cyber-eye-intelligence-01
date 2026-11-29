@@ -1,7 +1,5 @@
 // Courses shown on /training, counted in the Academy menu and on the homepage.
-// Sanity holds the catalogue; ADDED_COURSES carries courses from the positioning spec
-// (chats/ai-positioning.md) until they are entered in the Studio. A course already in
-// Sanity with the same code is never shown twice.
+// Sanity holds the catalogue (CE-305 included since 29 Nov 2026).
 import type { SanityCourse } from '@/lib/sanity';
 import { DF09 } from '@/lib/ai-positioning';
 
@@ -16,19 +14,11 @@ export interface Course {
   related?: { href: string; label: string };
 }
 
-// P2.2. Format and price follow CE-302 Incident Response for Corporate Security.
-export const ADDED_COURSES: Course[] = [
-  {
-    code: 'CE-305',
-    audience: 'corporate',
-    title: 'Investigating & Containing AI-Driven Cyberattacks',
-    sub: 'For SOC teams, investigators and fraud units: deepfake detection, LLM breach response and how to preserve AI evidence for court.',
-    duration: '3 days',
-    format: 'In-person / Online',
-    price: '₹24,000',
-    related: { href: DF09.path, label: `${DF09.code} ${DF09.title} →` },
-  },
-];
+// Links shown under a course. Sanity's course type has no field for them.
+const COURSE_LINKS: Record<string, Course['related']> = {
+  // P2.2: CE-305 links to DF-09.
+  'CE-305': { href: DF09.path, label: `${DF09.code} ${DF09.title} →` },
+};
 
 export function fromSanity(c: SanityCourse): Course {
   return {
@@ -42,22 +32,15 @@ export function fromSanity(c: SanityCourse): Course {
   };
 }
 
-/**
- * Adds ADDED_COURSES that the list doesn't already have, then sorts by course code.
- * A Sanity course with the same code wins, but keeps the related link (Sanity has no field for it).
- */
-export function withAddedCourses(courses: Course[]): Course[] {
-  const merged = courses.map((c) => {
-    const extra = ADDED_COURSES.find((a) => a.code === c.code);
-    return extra?.related && !c.related ? { ...c, related: extra.related } : c;
-  });
-  const added = ADDED_COURSES.filter((a) => !courses.some((c) => c.code === a.code));
-  return [...merged, ...added].sort((a, b) => a.code.localeCompare(b.code));
+/** Attaches course links and sorts by course code. */
+export function withCourseLinks(courses: Course[]): Course[] {
+  return courses
+    .map((c) => (COURSE_LINKS[c.code] && !c.related ? { ...c, related: COURSE_LINKS[c.code] } : c))
+    .sort((a, b) => a.code.localeCompare(b.code));
 }
 
 /** Course count for menus and stats. Without Sanity, falls back to the live catalogue size. */
 export function courseCountFrom(sanity: SanityCourse[]): number {
-  const LIVE_SANITY_COUNT = 14;
-  if (sanity.length === 0) return LIVE_SANITY_COUNT + ADDED_COURSES.length;
-  return withAddedCourses(sanity.map(fromSanity)).length;
+  const LIVE_SANITY_COUNT = 15;
+  return sanity.length > 0 ? sanity.length : LIVE_SANITY_COUNT;
 }

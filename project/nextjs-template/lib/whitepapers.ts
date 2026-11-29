@@ -1,6 +1,7 @@
 // Whitepapers announced in the positioning spec (chats/ai-positioning.md) but not yet
-// published. They show on /knowledge with a "Coming soon" tag and a "Notify me" field.
-// Once the paper is in Sanity with the same code, the Sanity card replaces this one.
+// published. While a listed paper has no PDF (WP-04 is in Sanity without one), /knowledge
+// shows it with a "Coming soon" tag, a "Notify me" field and its related paper. Adding
+// the PDF in the Studio turns it into a normal card.
 
 export interface ComingSoonWhitepaper {
   code: string;
