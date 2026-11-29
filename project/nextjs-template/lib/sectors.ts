@@ -1,4 +1,4 @@
-// Display order and fixed codes for the five sectors (spec P1.9).
+// Display order and fixed codes for the sectors (spec P1.9; S/06–S/08 added in P3.2).
 // Codes, URLs and copy stay the same; only the order changes. Used by the homepage
 // "Who we serve" grid, /sectors, the nav flyout (desktop + mobile) and the footer.
 
@@ -16,6 +16,10 @@ export const SECTOR_ORDER: SectorMeta[] = [
   { slug: 'corporate-enterprise', code: 'S/03', navTitle: 'Corporate Enterprise', navDesc: 'Internal investigations, IP theft, misconduct.', footerLabel: 'Corporate' },
   { slug: 'law-enforcement', code: 'S/01', navTitle: 'Law Enforcement', navDesc: 'Cyber cells, anti-fraud units, SIT support.', footerLabel: 'Law Enforcement' },
   { slug: 'government', code: 'S/04', navTitle: 'Government', navDesc: 'CERT-aligned, classified handling, audits.', footerLabel: 'Government' },
+  // P3.2. Pages and copy in lib/new-sectors.ts.
+  { slug: 'power-utilities', code: 'S/06', navTitle: 'Power & Utilities', navDesc: 'OT incident response and grid forensics.', footerLabel: 'Power & Utilities' },
+  { slug: 'telecom', code: 'S/07', navTitle: 'Telecom & ISPs', navDesc: 'IPDR analytics, SIM-swap fraud.', footerLabel: 'Telecom' },
+  { slug: 'education', code: 'S/08', navTitle: 'Education & Training', navDesc: 'Hands-on forensics training on campus.', footerLabel: 'Education' },
 ];
 
 export function sectorCode(slug: string): string | undefined {

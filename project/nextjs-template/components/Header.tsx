@@ -129,7 +129,7 @@ export default function Header({ courseCount }: { courseCount: number }) {
               <div className="nav-menu" role="menu">
                 <div className="menu-head">
                   <span className="label">Who we serve</span>
-                  <span className="count">05 / 05</span>
+                  <span className="count">{String(SECTOR_ORDER.length).padStart(2, '0')} / {String(SECTOR_ORDER.length).padStart(2, '0')}</span>
                 </div>
                 {SECTOR_ORDER.map(s => ({ idx: s.code, href: `/sectors/${s.slug}`, title: s.navTitle, desc: s.navDesc })).map(item => (
                   <Link key={item.idx} href={item.href} className="menu-link" onClick={closeMenu}>
