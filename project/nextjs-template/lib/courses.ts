@@ -42,10 +42,17 @@ export function fromSanity(c: SanityCourse): Course {
   };
 }
 
-/** Adds ADDED_COURSES that the list doesn't already have, then sorts by course code. */
+/**
+ * Adds ADDED_COURSES that the list doesn't already have, then sorts by course code.
+ * A Sanity course with the same code wins, but keeps the related link (Sanity has no field for it).
+ */
 export function withAddedCourses(courses: Course[]): Course[] {
+  const merged = courses.map((c) => {
+    const extra = ADDED_COURSES.find((a) => a.code === c.code);
+    return extra?.related && !c.related ? { ...c, related: extra.related } : c;
+  });
   const added = ADDED_COURSES.filter((a) => !courses.some((c) => c.code === a.code));
-  return [...courses, ...added].sort((a, b) => a.code.localeCompare(b.code));
+  return [...merged, ...added].sort((a, b) => a.code.localeCompare(b.code));
 }
 
 /** Course count for menus and stats. Without Sanity, falls back to the live catalogue size. */

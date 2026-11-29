@@ -89,10 +89,15 @@ export default async function KnowledgePage() {
         pdfUrl: w.pdfUrl,
       }))
     : FALLBACK_WHITEPAPERS;
-  // P2.3: announced papers, until Sanity has a paper with the same code.
+  // P2.3: announced papers. While a paper has no PDF it stays "Coming soon" with the
+  // Notify me field, whether its card comes from Sanity or from lib/whitepapers.ts.
   const comingSoon: KnowledgeWhitepaper[] = COMING_SOON_WHITEPAPERS
     .filter((c) => !whitepapers.some((w) => w.code === c.code))
     .map((c) => ({ code: c.code, title: c.title, sub: c.sub, year: c.year, comingSoon: true, related: c.related }));
+  for (const w of whitepapers) {
+    const announced = COMING_SOON_WHITEPAPERS.find((c) => c.code === w.code);
+    if (announced && !w.pdfUrl) Object.assign(w, { comingSoon: true, related: announced.related });
+  }
 
   const sanityBlogsWithSlugs = sanityBlogs.filter((b) => b.slug?.current);
   const blogs: KnowledgeBlog[] = sanityBlogsWithSlugs.length > 0
