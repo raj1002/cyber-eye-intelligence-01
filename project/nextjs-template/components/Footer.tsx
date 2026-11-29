@@ -153,6 +153,7 @@ export default function Footer() {
                   { label: 'Insights', href: '/knowledge?tab=insights' },
                   { label: 'White Papers', href: '/knowledge?tab=whitepapers' },
                   { label: 'Blogs', href: '/knowledge?tab=blogs' },
+                  { label: 'Newsletter', href: '/newsletter' },
                   { label: 'FAQs', href: '/knowledge' },
                 ].map(s => (
                   <li key={s.label}><Link href={s.href} className="nav-link">{s.label}</Link></li>
