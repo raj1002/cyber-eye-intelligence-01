@@ -107,7 +107,10 @@ export default async function Home() {
               </div>
               <h1 className="display text-[40px] sm:text-[56px] lg:text-[80px] leading-[1.02] lg:leading-[0.95]">
                 {HERO.h1Line1}
-                <span className="block mt-4 lg:mt-6 text-xl sm:text-2xl lg:text-[30px] leading-snug font-light text-accent">{HERO.h1Line2}</span>
+                {/* Own tracking and line height: otherwise it inherits the h1's tight tracking, which .display
+                    sets in em at 80px, so the browser passes it down as -2.24px, and the size steps' 2rem
+                    line height. Both are far too tight at 20-30px. */}
+                <span className="block mt-4 lg:mt-6 text-xl/[1.3] sm:text-2xl/[1.3] lg:text-[30px]/[1.3] tracking-[-0.01em] font-normal [text-wrap:balance] text-accent">{HERO.h1Line2}</span>
               </h1>
               <p className="hero-lede mt-6 lg:mt-8 text-base lg:text-lg text-mute max-w-lg leading-relaxed">
                 We recover, preserve and present digital evidence for police, prosecutors and enterprise legal teams.{" "}
