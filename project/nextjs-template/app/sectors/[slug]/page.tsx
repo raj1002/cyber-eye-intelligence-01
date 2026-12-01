@@ -90,7 +90,7 @@ export default async function SectorDetailPage({ params }: { params: { slug: str
               </h1>
               <p className="text-lg text-mute max-w-xl mb-8 leading-relaxed">{page.sub}</p>
               <div className="flex flex-wrap gap-3">
-                <Link href="/contact" className="btn-primary">Request a partnership →</Link>
+                <Link href="/contact?type=partnership" className="btn-primary">Request a partnership →</Link>
                 <Link href="/training" className="btn-ghost">Training catalogue</Link>
               </div>
             </div>

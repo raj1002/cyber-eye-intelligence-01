@@ -4,7 +4,7 @@ import { useFormState, useFormStatus } from 'react-dom';
 import { Section, Pulse } from '@/components/Primitives';
 import FadeIn from '@/components/FadeIn';
 import { submitContact } from './actions';
-import { PRACTICE_OPTIONS, preselectedLabel } from '@/lib/contact-options';
+import { FREE_OFFER_NOTE, PRACTICE_OPTIONS, preselectedLabel } from '@/lib/contact-options';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -68,13 +68,22 @@ export default function ContactPage({ searchParams }: { searchParams: { type?: s
                 <div>
                   <div className="label mb-2">Practice area</div>
                   <div className="flex flex-wrap gap-2">
-                    {PRACTICE_OPTIONS.map(({ label, value }) => (
-                      <label key={label} className="pill pill-radio cursor-pointer">
-                        <input type="radio" name="matter" value={value} className="sr-only" defaultChecked={label === selected} />
-                        {label}
+                    {PRACTICE_OPTIONS.map((o) => (
+                      <label key={o.label} className="pill pill-radio cursor-pointer">
+                        <input
+                          type="radio"
+                          name="matter"
+                          value={o.value}
+                          className="sr-only"
+                          defaultChecked={o.label === selected}
+                          data-free={'free' in o && o.free ? '' : undefined}
+                        />
+                        {o.label}
                       </label>
                     ))}
                   </div>
+                  {/* Shown by CSS (.free-offer-note) while a free first step is selected. */}
+                  <p className="free-offer-note text-sm text-accent mt-3">{FREE_OFFER_NOTE}</p>
                 </div>
 
                 <div>
