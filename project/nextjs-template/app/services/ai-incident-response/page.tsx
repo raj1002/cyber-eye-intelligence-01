@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { Hex } from "@/components/Primitives";
 import { DF09, AI_THREATS, RETAINER, PHONE_DISPLAY, PHONE_TEL } from "@/lib/ai-positioning";
 import { serviceLd, faqLd, breadcrumbLd } from "@/lib/jsonld";
+import { DF09_ANCHORS } from "@/lib/service-catalogue";
 
 // DF-09 AI Incident Response & Forensics (spec P1.3, P1.6, P1.8).
 // A static route: it takes precedence over app/services/[slug], so the family slugs are unaffected.
@@ -97,7 +98,7 @@ export default function AiIncidentResponsePage() {
           <h2 className="display text-4xl mb-10">What we do</h2>
           <div className="grid lg:grid-cols-3 gap-4">
             {AI_THREATS.map((t) => (
-              <div key={t.code} className="card p-7 flex flex-col">
+              <div key={t.code} id={DF09_ANCHORS[t.code]} className="card p-7 flex flex-col scroll-mt-24">
                 <div className="mono text-accent text-xs mb-6">{t.code}</div>
                 <h3 className="text-xl font-medium mb-4">{t.title}</h3>
                 <div className="label mb-2">What we do</div>
@@ -116,7 +117,7 @@ export default function AiIncidentResponsePage() {
       </section>
 
       {/* From our casework */}
-      <section className="py-20 border-b border-line">
+      <section id="worked-example" className="py-20 border-b border-line scroll-mt-20">
         <div className="max-w-page mx-auto px-6 lg:px-10">
           <div className="label mb-4">03 — In practice</div>
           <h2 className="display text-4xl mb-10">{DF09.scenario.title}</h2>
