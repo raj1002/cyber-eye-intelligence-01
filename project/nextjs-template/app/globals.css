@@ -106,6 +106,9 @@
   /* Radio pills (contact form): selected state follows the checked input */
   .pill-radio:has(input:checked) { border-color: #10B981; color: #10B981; }
   .pill-radio:has(input:focus-visible) { outline: 1px solid #10B981; outline-offset: 2px; }
+  /* Contact form: the free-offer note shows only while a free first step is selected. */
+  .free-offer-note { display: none; }
+  form:has(input[data-free]:checked) .free-offer-note { display: block; }
 
   /* Buttons */
   .btn-primary {

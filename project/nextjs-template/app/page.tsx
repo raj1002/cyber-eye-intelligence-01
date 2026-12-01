@@ -337,7 +337,7 @@ export default async function Home() {
               </FadeIn>
             ))}
             <FadeIn delay={serviceFamilies.length * 60}>
-            <Link href="/contact" className="card card-hover card-accent p-7 text-ink block">
+            <Link href="/contact?type=scoping-call" className="card card-hover card-accent p-7 text-ink block">
               <div className="flex items-start justify-between mb-6">
                 <div className="mono text-xs opacity-70">→ Not sure?</div>
                 <span className="hex" style={{ background: "#050505" }} />
