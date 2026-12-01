@@ -21,7 +21,8 @@ export interface SanityServiceFamily {
   tagline?: string;
   description?: string;
   icon?: string;
-  services?: { title: string; description: string }[];
+  /** `code` is the fixed service code (DF-05 …); `_key` is used only when it is missing. */
+  services?: { _key?: string; code?: string; title: string; description: string }[];
   seoTitle?: string;
   seoDescription?: string;
   publishedAt?: string;
@@ -158,7 +159,7 @@ export async function getServiceFamilies(): Promise<SanityServiceFamily[]> {
     return await sanityClient.fetch<SanityServiceFamily[]>(
       `*[_type == "service"] | order(publishedAt asc) {
         _id, _type, title, slug, tagline, description, icon,
-        services[] { title, description },
+        services[] { _key, code, title, description },
         seoTitle, seoDescription, publishedAt
       }`,
       {},
@@ -174,7 +175,7 @@ export async function getServiceBySlug(slug: string): Promise<SanityServiceFamil
     return await sanityClient.fetch<SanityServiceFamily | null>(
       `*[_type == "service" && slug.current == $slug][0] {
         _id, _type, title, slug, tagline, description, icon,
-        services[] { title, description },
+        services[] { _key, code, title, description },
         seoTitle, seoDescription, publishedAt
       }`,
       { slug },
