@@ -37,9 +37,12 @@ export interface SanitySector {
   description?: string;
   code?: string;
   headline?: string;
-  whatWeDo?: string[];
-  aiThreats?: string;
-  engage?: string;
+  catalogueTitle?: string;
+  catalogueIntro?: string;
+  catalogue?: { code: string; group: 'ai' | 'core'; line: string; name?: string; href?: string }[];
+  howToWork?: string[];
+  offerTitle?: string;
+  offers?: { text: string; type: string }[];
   seoTitle?: string;
   seoDescription?: string;
   publishedAt?: string;
@@ -190,7 +193,7 @@ export async function getSectors(): Promise<SanitySector[]> {
   try {
     return await sanityClient.fetch<SanitySector[]>(
       `*[_type == "sector"] | order(publishedAt asc) {
-        _id, _type, title, slug, tagline, description, code, headline, whatWeDo, aiThreats, engage, seoTitle, seoDescription, publishedAt
+        _id, _type, title, slug, tagline, description, code, headline, catalogueTitle, catalogueIntro, catalogue[]{ code, group, line, name, href }, howToWork, offerTitle, offers[]{ text, type }, seoTitle, seoDescription, publishedAt
       }`,
       {},
       { next: { revalidate: 300 } }
@@ -204,7 +207,7 @@ export async function getSectorBySlug(slug: string): Promise<SanitySector | null
   try {
     return await sanityClient.fetch<SanitySector | null>(
       `*[_type == "sector" && slug.current == $slug][0] {
-        _id, _type, title, slug, tagline, description, code, headline, whatWeDo, aiThreats, engage, seoTitle, seoDescription, publishedAt
+        _id, _type, title, slug, tagline, description, code, headline, catalogueTitle, catalogueIntro, catalogue[]{ code, group, line, name, href }, howToWork, offerTitle, offers[]{ text, type }, seoTitle, seoDescription, publishedAt
       }`,
       { slug },
       { next: { revalidate: 300 } }
